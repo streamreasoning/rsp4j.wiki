@@ -10,4 +10,4 @@ sensor.
 Continuous queries can be registered on the color stream, e.g., for
 counting the number of green boxes in the last 15 minutes as shown in the figure below.
 
-[[/images/dsms.png]]
+[[/images/dsms2.png]]
