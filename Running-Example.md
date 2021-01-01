@@ -5,5 +5,5 @@ In the **Colorwave** running example, we observe a stream of colors (or colored
 boxes). Each element is a timestamped color observation made by a
 sensor.
 
-[[/images/stream.png|An example of Stream Processing over a stream of colored
+[[/images/stream.png | An example of Stream Processing over a stream of colored
 boxes.]]
