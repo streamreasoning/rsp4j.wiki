@@ -98,16 +98,16 @@ For the SDS, let's focus on the ```materialize``` method.
 
 ```java
 @Override
-    public void materialize(final long ts) {
-        this.clear();
-
-        defs.stream().map(g -> {
+public SDS<Graph> materialize(final long ts) {
+   this.clear();
+  
+   defs.stream().map(g -> {
             g.materialize(ts);
             return (Graph) g.get();
         }).flatMap(Graph::stream)
                 .forEach(t -> this.add(def, t.getSubject(), t.getPredicate(), t.getObject()));
 
-        tvgs.entrySet().stream()
+   tvgs.entrySet().stream()
                 .map(e -> {
                     e.getValue().materialize(ts);
                     return new NamedGraph(e.getKey(), e.getValue().get());
