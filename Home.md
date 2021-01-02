@@ -1,9 +1,7 @@
 Welcome to the rsp4j wiki
 
+## Creating RSP applications with RSP4J
 
-
-### Creating RSP applications with RSP4J
-* [[Query Definition in RSP-QL]]
 * [[Defining the Streams]]
 * [[Configuration]]
 * [[Execution Semantics]]
@@ -11,7 +9,7 @@ Welcome to the rsp4j wiki
   * [[Report|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#report]]
   * [[Tick|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#tick]]
   * [[Scope|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#scope]]
-* Select the Operators
+* [[Query Definition in RSP-QL]]
   * [[S2R|Stream to Relation Operators]]
   * [[R2R|Relation to Relation Operators]]
   * [[R2S|Relation to Stream Operators]]
