@@ -36,13 +36,13 @@ Upon these two abstractions, CQL defines three classes of operators (also in the
 that, together, allow to write continuous queries over data streams:
 
 -   Stream-to-Relation (S2R) operators that produce a relation from a
-    stream; (Cf [[Stream to Relation]])
+    stream; (Cf [[Stream to Relation Operators]])
 
 -   Relation-to-Relation (R2R) operators that produce a relation from
-    one or more other relations,. (Cf [[Relation to Relation]])
+    one or more other relations,. (Cf [[Relation to Relation Operators]])
 
 -   Relation-to-Stream (R2S) operators that produce a stream from a
-    relation. (Cf [[Relation to Stream]])
+    relation. (Cf [[Relation to Stream Operators]])
 
 
 Continuous queries can be registered on the color stream, e.g., for
