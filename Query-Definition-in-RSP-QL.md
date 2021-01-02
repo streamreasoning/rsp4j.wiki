@@ -4,6 +4,24 @@ on the language pillars.
 
 ### Background on Continuous Queries
 
+
+Continuous queries, also known as persistent or standing queries, are a special
+class of queries that allow interested users to
+receive new results as soon as data becomes available. Differently from traditional database queries, CQ run repeatedly over the input streams and provide updated answers. 
+
+To understand CF, we need to understand the notion of *continuous semantics*, i.e.,
+the processing of an infinite input produces an infinite
+output [@DBLP:conf/sigmod/TerryGNO92].
+
+*Under continuous semantics, the result of
+a query is the set of results that would be returned if the query were
+executed at every instant in time.*
+
+Many continuous query languages have been designed for
+to this extent. RSP-QL, and its fragments, are based upon the Continuous Query Language
+(CQL) [@DBLP:journals/vldb/ArasuBW06]. CQL passed the test of time for what
+concerns relational data Stream Processing.
+
 ### RSP-QL Primer
 
 SP-QL extends SPARQL 1.1 syntax and semantics to define streaming
