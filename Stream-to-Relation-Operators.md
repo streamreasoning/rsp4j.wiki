@@ -63,3 +63,21 @@ public interface StreamToRelationOperatorFactory<I, O> {
 }
 
 ```
+
+### Window Instances
+
+A S2R operator, once applied to a stream, determine a set of window instances (o,c] that represent how the finite chuncks of the stream.
+For some window operators, such set is deterministic knowing the t0 (e.g,, sliding windows). For more sophysiticated S2R, e.g., data-driven windows, such set is not deterministic as it depends on the stream items.
+
+RSP4J contains the Window interface and its implementation for to allow representing such scanarios.
+
+```java
+public interface Window {
+
+    long getC();
+
+    long getO();
+
+}
+```
+
