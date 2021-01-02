@@ -1,6 +1,54 @@
+
+## Engine 
+
+Among the various query engine prototypes that populate the RSP state of the art, it is common to provide
+a ```RSPEngine``` abstraction to the language users. Similarly to traditional database technologies, the RSPEngine
+acts as a client, mediating the interaction with actual execution engine.
+
+Since differente engines have different interaction patters, RSP4J adopts a very generic and flexible approach based on the
+feature definition of VoCaLS and inspired by a simplified vision of semantic web services.
+
+
+A ```Feature``` is an interface with only one method. In practice, an RSPEngine can implement any number of ```Feature``` to describe
+its behavior in details. In principles, developers could use such interfaces to automatically generate semantic engine descriptions
+such as those defined in VoCaLS.
+
+Here we present two examples, i.e., Stream and Query Registratio Features.
+
+### Stream Registration
+
+```java
+public interface StreamRegistrationFeature<S1 extends WebDataStream, S2 extends WebStream> {
+
+    S1 register(S2 s);
+
+}
+```
+
+The ```StreamRegistrationFeature``` defines how the engine interacts with the input streams. in RSP4J, a WebDataStream
+represents a connection to the WebStream endpoint (cf [[Defining the Streams]]). The engine must have a memory reference to the WebDataStream object, in order to rout the data to the query execution runtime.
+
+YASPER's CSPARQL and CQELS engine implementations have such features above, i.e.,[CQELS](https://github.com/streamreasoning/rsp4j/blob/master/yasper/src/main/java/it/polimi/deib/sr/rsp/yasper/engines/CQELSmpl.java)
+
+
+```java
+public class CQELSmpl implements QueryRegistrationFeature, StreamRegistrationFeature<RDFStream, RDFStream> {
+
+[...]
+
+    @Override
+    public RDFStream register(RDFStream s) {
+        registeredStreams.put(s.uri(), s);
+        return s;
+    }
+}
+}
+```
+
+## Configuration
+
+
 While writing an RSP application, you might want to configure your RSP engine.
-
-
 
 ```java
    EngineConfiguration ec = EngineConfiguration.loadConfig("/default.properties");
