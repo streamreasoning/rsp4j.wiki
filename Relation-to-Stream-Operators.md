@@ -1,1 +1,1 @@
-[[/imags/r2s.png]]
+[[/images/r2s.png]]
