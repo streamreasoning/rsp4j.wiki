@@ -1,4 +1,4 @@
-[[/images/cql.png]]
+[[/images/s2r.png]]
 
 
 ```java
