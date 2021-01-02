@@ -1,9 +1,8 @@
 Welcome to the rsp4j wiki
 
 ## Creating RSP applications with RSP4J
-
+* [[Engine and Configuration]]
 * [[Defining the Streams]]
-* [[Configuration]]
 * [[Execution Semantics]]
   * [[Content|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#content]]
   * [[Report|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#report]]
