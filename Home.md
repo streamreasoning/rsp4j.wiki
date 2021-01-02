@@ -13,6 +13,7 @@ Welcome to the rsp4j wiki
   * [[R2R|Relation to Relation Operators]]
   * [[R2S|Relation to Stream Operators]]
   * [[The SDS]]
+  * [[Query Execution]]
 
 ### Extending RSP4J
 * Adding your own streams
