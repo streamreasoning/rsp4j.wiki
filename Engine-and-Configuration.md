@@ -28,6 +28,22 @@ public interface StreamRegistrationFeature<S1 extends WebDataStream, S2 extends 
 The ```StreamRegistrationFeature``` defines how the engine interacts with the input streams. in RSP4J, a WebDataStream
 represents a connection to the WebStream endpoint (cf [[Defining the Streams]]). The engine must have a memory reference to the WebDataStream object, in order to rout the data to the query execution runtime.
 
+### Query Registration
+
+```java
+public interface QueryRegistrationFeature<Q extends ContinuousQuery> {
+
+    ContinuousQueryExecution register(Q q);
+
+}
+```
+
+The ```StreamRegistrationFeature``` defines how the engine interacts with the input query. in RSP4J, a ```ContinuousQuery```
+represents an RSP-QL-compliant instance of a continuous query. Howver, RSP4J decouple the query instantiation for the parsing, allowing its users to extend the syntax and the semantics with new operators. Nevertheless, the engine must have a memory reference to the ContinuousQuery object, in order to rout the data to the execution runtime.
+
+
+### In Yasper
+
 YASPER's CSPARQL and CQELS engine implementations have such features above, i.e.,[CQELS](https://github.com/streamreasoning/rsp4j/blob/master/yasper/src/main/java/it/polimi/deib/sr/rsp/yasper/engines/CQELSmpl.java)
 
 
