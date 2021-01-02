@@ -98,7 +98,7 @@ All the default Tick definition are implemented in YASPER using the [```Ticker``
 
 ### Tuple Ticker
 
-The tuple ticker trigger the operator evaluation every time a new item arrives.
+The tuple ticker triggers the operator evaluation every time a new item arrives.
 
 ```java
 @RequiredArgsConstructor
@@ -112,6 +112,51 @@ public class TupleTicker implements Ticker {
     }
 }
 ```
+### Time Ticker
 
+The time ticker triggers the operator evaluation when time advances.
+
+```java
+@RequiredArgsConstructor
+public class TimeTicker implements Ticker {
+
+    private final StreamToRelationOp<?, ?> op;
+    private final Time time;
+
+    @Override
+    public void tick(long t_e, Window w) {
+        time.addEvaluationTimeInstants(new TimeInstant(t_e));
+        if (t_e > time.getAppTime()) {
+            op.compute(t_e, w);
+        }
+    }
+
+}
+```
+
+### Batch Ticker
+
+The time ticker triggers the operator evaluation when a new batch passes.
+
+```java
+@RequiredArgsConstructor
+public class BatchTicker implements Ticker {
+
+    private int curr = 0;
+    protected final StreamToRelationOp<?, ?> op;
+
+    @Setter
+    private int batch;
+
+    @Override
+    public void tick(long t_e, Window w) {
+        curr++;
+        if (curr == batch) {
+            op.compute(t_e, w);
+            curr = 0;
+        }
+    }
+}
+```
 
 ## Scope
