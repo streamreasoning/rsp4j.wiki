@@ -7,7 +7,7 @@ Welcome to the rsp4j wiki
 * [[Defining the Streams]]
 * [[Configuration]]
 * Select the Operators
-  * [[S2R]]
+  * [[Stream to Relation Operatord | S2R]]
   * [[R2R]]
   * [[R2S]]
 * Define the SDS
