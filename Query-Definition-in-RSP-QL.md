@@ -89,3 +89,27 @@ R2S operators and the output streams
 (Line 3). Notably, the output of an RSP-QL query with
 the register clause (named RSP-QL query) is not necessarily an RDF
 Stream. It depends on the Query Form.
+
+
+### IN RSP4J
+
+```java
+public class QueryTest {
+
+    public static void main(String[] args) throws IOException {
+
+        String q = ""+
+                 "PREFIX color: <http://linkeddata.stream/ontologies/colors#>\n" +
+                 "PREFIX color: <http://linkeddata.stream/ontologies/colors#>\n" +
+                 "REGISTER RSTREAM <output> AS\n" +
+                 "SELECT (COUNT(?y) as ?numYellows)\n" +
+                 "FROM NAMED WINDOW <yw> ON :colorstream [RANGE PT15S STEP PT5S]\n" +
+                 "WHERE {\n" +
+                 "   WINDOW <yw> { ?y a color:Yellow .}\n" +
+                 "}";
+
+        ContinuousQuery parse = QueryFactory.parse(q);
+
+
+    }
+```
