@@ -31,29 +31,27 @@ includes operator classes (like CQL), and primitives to describe the
 operational semantics (like SECRET).
 
 
+
+
+### My First RSP-QL Query
+
 ```sparql
-1 PREFIX foaf:  <http://xmlns.com/foaf/0.1/>
-2 REGISTER RSTREAM <sout> AS 
-3 SELECT ?name ?email
-4 FROM <http://www.w3.org/People/Berners-Lee/card>
-5 FROM NAMED WINDOW <w> ON <stream1> [RANGE PT15S STEP PT5S] 
-6 WHERE {
-7     ?person foaf:name ?name ;
-8             foaf:age ?age . 
-9     FILTER (?age > 18)
-10    WINDOW <w> { ?person ?p ?o .} 
-11 } 
-12 ORDER BY ?name
+1 PREFIX color: <http://linkeddata.stream/ontologies/colors#>
+2 PREFIX : <http://linkeddata.stream/resource/>
+3 SELECT (COUNT(?b) as ?numBlues)
+4 FROM NAMED WINDOW <bw> ON :colorstream [RANGE PT15S STEP PT5S]
+5 WHERE {
+6    WINDOW ?bw { ?b a color:Blue .}
+7 }
+
 ```
 
 The query above is an example of RSP-QL query. Like a SPARQL query, an RSP-QL query
 consists of a Dataset Clause, a Query Form, and a Where Clause. RSP-QL extends 
 the SPARQL's Dataset Clause to include Window Operators (Line 5); it introduces the `WINDOW` keywords for
 referring to stream in the Where Clause
-(Line 10), and it adds the REGISTER clause to name the
+(Line 10), and it adds the REGISTER clause to name the
 R2S operators and the output streams
-(Line 2). Notably, the output of an RSP-QL query with
+(Line 2). Notably, the output of an RSP-QL query with
 the register clause (named RSP-QL query) is not necessarily an RDF
 Stream. It depends on the Query Form.
-
-### 
