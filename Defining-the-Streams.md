@@ -29,6 +29,7 @@ public interface WebDataStream<E> extends WebStream {
 
 }
 ```
+## In Yasper
 
 YASPER includes an implementation of the ```WebDataStream``` based on RDF commons. In particular, ```E``` is bound to a ```import org.apache.commons.rdf.api.Graph```. 
 
@@ -62,30 +63,39 @@ public class RDFStream implements WebDataStream<Graph> {
 }
 ```
 
-## In Yasper
+### Putting all together: Colorwave
+
+Alongside the documentation of RSP4J, we will use the ColorWave running example, which was originally presented during a series of tutorials at ESWC, ISWC, ICWE, RW, and TheWebConf.
+
+In the **Colorwave** running example, we observe a stream of colors (or colored
+boxes). Each element is a timestamped color observation made by a
+sensor.
+
+[[/images/stream.png]]
 
 ### Writing to a Stream
 
 ```java
-...
 
- RDFStream stream... 
-        
-        Graph graph = RDFUtils.getInstance().createGraph();
-        graph.add(RDFUtils.getInstance().createTriple(RDFUtils.getInstance().createIRI("S1"), RDFUtils.getInstance().createIRI("p"), RDFUtils.getInstance().createIRI("O1")));
-        stream.put(graph, 1000);
+RDFStream stream = new RDFStream("https:linkeddata.stream/colorstream");
 
-        graph = RDFUtils.getInstance().createGraph();
-        graph.add(RDFUtils.getInstance().createTriple(RDFUtils.getInstance().createIRI("S2"), RDFUtils.getInstance().createIRI("p"), RDFUtils.getInstance().createIRI("O2")));
-        stream.put(graph, 1999);
+RDF rdf  = instance = RDFUtils.getInstance();
+IRI type = RDFUtils.getInstance().createIRI("rdf:type");
 
-        graph = RDFUtils.getInstance().createGraph();
-        graph.add(RDFUtils.getInstance().createTriple(RDFUtils.getInstance().createIRI("S3"), RDFUtils.getInstance().createIRI("p"), RDFUtils.getInstance().createIRI("O3")));
-        stream.put(graph, 2001);
+Graph graph =rdf.createGraph();
+graph.add(rdf.createTriple(rdf.createIRI("6e852dd4"), type, rdf.createIRI("color:Blue")));
+stream.put(graph, 1000);
 
-        graph = RDFUtils.getInstance().createGraph();
+graph = RDFUtils.getInstance().createGraph();
+graph.add(rdf.createTriple(rdf.createIRI("507f704d"), type, rdf.createIRI("color:Red")));
+stream.put(graph, 1999);
 
-        graph.add(RDFUtils.getInstance().createTriple(RDFUtils.getInstance().createIRI("S4"), RDFUtils.getInstance().createIRI("p"), RDFUtils.getInstance().createIRI("O4")));
-        stream.put(graph, 3000);
+graph = RDFUtils.getInstance().createGraph();
+graph.add(rdf.createTriple(rdf.createIRI("80350a4b"), type, rdf.createIRI("color:Yellow")));
+stream.put(graph, 2001);
+
+graph = RDFUtils.getInstance().createGraph();
+graph.add(rdf.createTriple(rdf.createIRI("84b0350a"), type, rdf.createIRI("color:Green")));
+stream.put(graph, 3000);
 
 ```
