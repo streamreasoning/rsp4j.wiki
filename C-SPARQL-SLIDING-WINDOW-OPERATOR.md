@@ -1,6 +1,61 @@
 
 ## Factory
-## Instances
+
+```java
+
+public class CSPARQLTimeWindowOperatorFactory implements StreamToRelationOperatorFactory<Graph, Graph> {
+
+    private final long a, b, t0;
+    private final Time time;
+    private final Tick tick;
+    private final Report report;
+    private final ReportGrain grain;
+    private final SDS<Graph> context;
+
+    public CSPARQLTimeWindowOperatorFactory(long a, long b, long t0, Time time, Tick tick, Report report, ReportGrain grain, SDS<Graph> context) {
+        this.a = a;
+        this.b = b;
+        this.t0 = t0;
+        this.time = time;
+        this.tick = tick;
+        this.report = report;
+        this.grain = grain;
+        this.context = context;
+    }
+
+
+    @Override
+    public TimeVarying<Graph> apply(WebDataStream<Graph> s, IRI iri) {
+        StreamToRelationOp<Graph, Graph> windowStreamToRelationOp = new CSPARQLStreamToRelationOp(iri, a, b, time, tick, report, grain);
+        s.addConsumer(windowStreamToRelationOp);
+        return windowStreamToRelationOp.set(context);
+    }
+}
+
+```
+
+
+## Window Instances
+
+```java
+public class WindowImpl implements Window {
+
+    private long c, o;
+
+    public WindowImpl(long o, long c) {
+        this.o = o;
+        this.c = c;
+    }
+
+    public long getC() {
+        return c;
+    }
+
+    public long getO() {
+        return o;
+    }
+```
+
 ## Operator
 
 ```java
