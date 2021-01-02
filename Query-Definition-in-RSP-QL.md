@@ -22,6 +22,31 @@ to this extent. RSP-QL, and its fragments, are based upon the Continuous Query L
 (CQL) [@DBLP:journals/vldb/ArasuBW06]. CQL passed the test of time for what
 concerns relational data Stream Processing.
 
+
+[[/images/cql.png]]
+The figure above shows CQL's main abstractions *Streams* and *Relations*.
+
+A data stream S is a possibly infinite multiset of elements
+<o,t>, where o is a data item, e.g., a tuple, and
+t is a timestamp.
+
+A relation R is a mapping from each time instant t to a finite
+but unbounded bag of tuples belonging to a fixed schema consisting of a
+set of named attributes.
+
+Upon these two abstractions, CQL defines three classes of operators (also in the figure above)
+that, together, allow to write continuous queries over data streams:
+
+-   Stream-to-Relation (S2R) operators that produce a relation from a
+    stream,
+
+-   Relation-to-Relation (R2R) operators that produce a relation from
+    one or more other relations, and
+
+-   Relation-to-Stream (R2S) operators that produce a stream from a
+    relation.
+
+
 ### RSP-QL Primer
 
 SP-QL extends SPARQL 1.1 syntax and semantics to define streaming
@@ -31,6 +56,12 @@ includes operator classes (like CQL), and primitives to describe the
 operational semantics (like SECRET).
 
 
+[[./images/rspql.png]]
+
+The figure above depicts the anatomy of an RSP-QL query.
+An RSP-QL continuous query consists of a Dataset Clause, a
+Query Form, and a Where Clause. RSP-QL extends SPARQL' Dataset Clause to
+target and query streams.
 
 
 ### My First RSP-QL Query
