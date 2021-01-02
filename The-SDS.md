@@ -38,7 +38,7 @@ public interface SDS<E> {
 @RequiredArgsConstructor
 public class TimeVaryingGraph implements TimeVarying<Graph> {
 
-    private final StreamToRelationOp<Graph, Graph> wa;
+    private final StreamToRelationOp<Graph, Graph> op;
     private IRI name;
     private Graph graph;
 
@@ -49,7 +49,7 @@ public class TimeVaryingGraph implements TimeVarying<Graph> {
      **/
     @Override
     public void materialize(long ts) {
-        graph = wa.getContent(ts).coalesce();
+        graph = op.getContent(ts).coalesce();
     }
 
     @Override
@@ -71,14 +71,6 @@ For the SDS, let's focus on the ```materialize``` method.
 ```java
 @Override
     public void materialize(final long ts) {
-        //TODO here applies the consolidation strategies
-        //Default consolidation coaleces all the current
-        //content graphs and produces the SDS to who execute the query.
-
-        //I need to readd all the triples because the dataset works on quads
-        //Altenrativelt one can wrap it into a graph interface and update it directly within the tvg
-        // this way there's no need to readd after materialization
-
         this.clear();
 
         defs.stream().map(g -> {
@@ -95,3 +87,10 @@ For the SDS, let's focus on the ```materialize``` method.
                 .forEach(o -> this.add(n.name, o.getSubject(), o.getPredicate(), o.getObject())));
     }
 ```
+
+Default SDS coaleces all the content of the time-varying graphs and produces the SDS to who execute the query.
+
+- First the engine clears up the old quads collection (RDF common bias)
+- Second, the SDS propagates the materialization to the Time-Varying Graphs (named and default), which in turn ask the StreamToRelation operator the content at time t.
+  - In general, the content of the operator is a set of graphs identified by a certain window instance [[Stream to Relation Operators]].
+  - However, the time-varying graph is a function and must return a single element in its co-domain. Hence, the ```coalesce``` method.
