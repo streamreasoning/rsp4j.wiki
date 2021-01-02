@@ -62,6 +62,8 @@ public class RDFStream implements WebDataStream<Graph> {
 }
 ```
 
+## In Yasper
+
 ### Writing to a Stream
 
 ```java
