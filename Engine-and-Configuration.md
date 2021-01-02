@@ -35,6 +35,13 @@ YASPER's CSPARQL and CQELS engine implementations have such features above, i.e.
 public class CQELSmpl implements QueryRegistrationFeature, StreamRegistrationFeature<RDFStream, RDFStream> {
 
 [...]
+   
+    @Override
+    public ContinuousQueryExecution register(ContinuousQuery q) {
+        SDSManager builder = new SDSManagerImpl(q, registeredStreams, report, report_grain, tick, t0);
+        SDS build = builder.build();
+        return builder.getContinuousQueryExecution();
+    }
 
     @Override
     public RDFStream register(RDFStream s) {
