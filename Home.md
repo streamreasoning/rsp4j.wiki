@@ -5,6 +5,7 @@ Welcome to the rsp4j wiki
 ### Creating RSP applications with RSP4J
 * [[Query Definition in RSP-QL]]
 * [[Defining the Streams]]
+* [[Configurations]]
 * Select the Operators
   * S2R
   * R2R
