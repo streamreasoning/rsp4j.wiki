@@ -12,7 +12,7 @@ Welcome to the rsp4j wiki
   * [[S2R|Stream to Relation Operators]]
   * [[R2R|Relation to Relation Operators]]
   * [[R2S|Relation to Stream Operators]]
-* Define the SDS
+  * [[The SDS]]
 
 ### Extending RSP4J
 * Adding your own streams
