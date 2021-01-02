@@ -8,8 +8,8 @@ Welcome to the rsp4j wiki
 * [[Configuration]]
 * Select the Operators
   * [[S2R|Stream to Relation Operators]]
-  * [[R2R|Relation to Relation Operators]
-  * [[R2S|Relation to Stream Operators]
+  * [[R2R|Relation to Relation Operators]]
+  * [[R2S|Relation to Stream Operators]]
 * Define the SDS
 * [[Execution Semantics]]
   * [[Content|https://github.com/streamreasoning/rsp4j/wiki/Execution-Semantics#content]]
