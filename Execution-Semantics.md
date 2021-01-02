@@ -113,4 +113,4 @@ public class TickerImpl<E> implements Ticker<E> {
     }
 } 
 ```
-## Scope - Time
+## Scope
