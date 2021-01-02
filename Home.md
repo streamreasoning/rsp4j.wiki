@@ -5,13 +5,18 @@ Welcome to the rsp4j wiki
 ### Creating RSP applications with RSP4J
 * [[Query Definition in RSP-QL]]
 * [[Defining the Streams]]
-* [[Configurations]]
+* [[Configuration]]
 * Select the Operators
-  * S2R
-  * R2R
-  * R2S
+  * [[S2R]]
+  * [[R2R]]
+  * [[R2S]]
 * Define the SDS
-* Engine & execution semantics definition
+* Execution semantics 
+  * Content
+  * Report
+  * Tick
+  * Scope
+
 
 ### Extending RSP4J
 * Adding your own streams
