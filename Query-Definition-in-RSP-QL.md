@@ -90,8 +90,7 @@ R2S operators and the output streams
 the register clause (named RSP-QL query) is not necessarily an RDF
 Stream. It depends on the Query Form.
 
-
-### IN RSP4J
+### Using RSP-QL syntax in RSP4J
 
 ```java
 public class QueryTest {
