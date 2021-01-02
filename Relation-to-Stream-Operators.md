@@ -1,6 +1,6 @@
 [[/images/r2s.png]]
 
-Enumeration ```it.polimi.yasper.core.spe.operators.r2s.StreamOperator```
+Enumeration [```it.polimi.deib.sr.rsp.api.enums.StreamOperator```](https://github.com/streamreasoning/rsp4j/blob/master/api/src/main/java/it/polimi/deib/sr/rsp/api/enums/StreamOperator.java)
 
 - DSTREAM
 - ISTREAM
