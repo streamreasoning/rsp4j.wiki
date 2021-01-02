@@ -1,5 +1,12 @@
 [[/images/r2s.png]]
 
+Enumeration ```it.polimi.yasper.core.spe.operators.r2s.StreamOperator```
+
+- DSTREAM
+- ISTREAM
+- RSTREAM
+
+## Relation To Stream 
 
 ```java
 public interface RelationToStreamOperator<T> {
@@ -11,13 +18,8 @@ public interface RelationToStreamOperator<T> {
     }
 }
 ```
-## Relation To Stream 
 
-Enumeration ```it.polimi.yasper.core.spe.operators.r2s.StreamOperator```
-
-- DSTREAM
-- ISTREAM
-- RSTREAM
+### Solution Mappings 
 
 ```java
 public interface SolutionMapping<I> {
@@ -30,6 +32,7 @@ public interface SolutionMapping<I> {
     SolutionMapping<I> intersection(SolutionMapping<I> new_response);
 }
 ```
+
 ### RStream
 
 ```java
