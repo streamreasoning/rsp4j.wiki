@@ -2,9 +2,7 @@ RSP-QL is a reference model for explaining the semantics of RSP dialects and the
 The RSP W3C working group is still working on a standard syntax. Nevertheless, the community already reached an agreement
 on the language pillars.
 
-### Background on Continuous Queries
-
-
+## Background on Continuous Queries
 Continuous queries, also known as persistent or standing queries, are a special
 class of queries that allow interested users to
 receive new results as soon as data becomes available. Differently from traditional database queries, CQ run repeatedly over the input streams and provide updated answers. 
@@ -47,6 +45,11 @@ that, together, allow to write continuous queries over data streams:
     relation.
 
 
+Continuous queries can be registered on the color stream, e.g., for
+counting the number of green boxes in the last 15 minutes as shown in the figure below.
+
+[[/images/dsms2.png]]
+
 ### RSP-QL Primer
 
 SP-QL extends SPARQL 1.1 syntax and semantics to define streaming
@@ -55,13 +58,19 @@ and [SECRET](). The formal framework
 includes operator classes (like CQL), and primitives to describe the
 operational semantics (like SECRET).
 
-
 [[./images/rspql.png]]
 
 The figure above depicts the anatomy of an RSP-QL query.
 An RSP-QL continuous query consists of a Dataset Clause, a
 Query Form, and a Where Clause. RSP-QL extends SPARQL' Dataset Clause to
 target and query streams.
+
+Continuous queries over streams can be enriched with contextual domain
+knowledge. For instance, for counting the *cool* colors in the last
+minute window we must add an ontology of colors as shown in the figure below, 
+where using an ontology we can be used for identifying **warm** colors.
+
+[[/images/sr1.png]]
 
 
 ### My First RSP-QL Query
