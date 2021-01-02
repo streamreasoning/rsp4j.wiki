@@ -58,7 +58,7 @@ and [SECRET](). The formal framework
 includes operator classes (like CQL), and primitives to describe the
 operational semantics (like SECRET).
 
-[[./images/rspql.png]]
+[[/images/rspql.png]]
 
 The figure above depicts the anatomy of an RSP-QL query.
 An RSP-QL continuous query consists of a Dataset Clause, a
