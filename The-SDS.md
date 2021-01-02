@@ -72,29 +72,27 @@ public class TimeVaryingGraph implements TimeVarying<Graph> {
     private IRI name;
     private Graph graph;
 
-    /**
-     * The setTimestamp function merges the element
-     * in the content into a single graph
-     * and adds it to the current dataset.
-     **/
     @Override
     public void materialize(long ts) {
         graph = op.getContent(ts).coalesce();
     }
-
-    @Override
-    public Graph get() {
-        return graph;
-    }
-
-    @Override
-    public String iri() {
-        return name.getIRIString();
-    }
-
- 
+[...]
 
 }
+```
+
+```java
+    @Override
+    public Content<Graph, Graph> content(long t_e) {
+        Optional<Window> max = windows.keySet().stream()
+                .filter(w -> w.getO() < t_e && w.getC() <= t_e)
+                .max(Comparator.comparingLong(Window::getC));
+
+        if (max.isPresent())
+            return windows.get(max.get());
+
+        return new EmptyGraphContent();
+    }
 ```
 For the SDS, let's focus on the ```materialize``` method.
 
