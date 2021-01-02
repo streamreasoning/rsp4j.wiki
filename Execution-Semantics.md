@@ -17,8 +17,6 @@ In the below implementation, the status is maintained as a List whose content is
 upon request.
 
 ```java
-package it.polimi.yasper.core.spe.content;
-
 public class ContentGraph implements Content<Graph> {
     private List<Graph> elements;
 
@@ -79,39 +77,41 @@ public class OnWindowClose implements ReportingStrategy {
 ## Tick
 
 The Tick dimension in our model defines the condition which drives an SPE
-to take action on its input (also referred to as “window state change” or “window re-evaluation” ). Like Report, Tick is also part of a system’s internal execution model.
-While some systems react to individual tuples as they arrive, others collectively react to all or subsets of tuples with the same tapp value. During our analysis, we have identified three main ways that different systems “tick”: 
+to take action on its input (also referred to as “window state change” or “window re-evaluation” ). 
+
+Like Report, Tick is also part of a system’s internal execution model. While some systems react to individual tuples as they arrive, others collectively react to all or subsets of tuples with the same tapp value. RSP-QL, like SECRET, identifies three main ways that different systems “tick”: 
+
 - tuple-driven, where each tuple arrival causes a system to react;
 - time-driven, where the progress of tapp causes a system to react;
 - batch-driven, where either a new batch arrival or the progress of tapp causes a system to react.
+
+An enumeration [``it.polimi.deib.sr.rsp.api.enums.Tick```](https://github.com/streamreasoning/rsp4j/blob/master/api/src/main/java/it/polimi/deib/sr/rsp/api/enums/Tick.java) enlits the default ticks options for parsing purposes.
       
-All these Tick declinations are captured in ```it.polimi.yasper.core.spe.Tick```
+```java
+public interface Ticker {
+    void tick(long t_e, Window w);
 
-The ```Ticker``` interface when implemented applies the tick logic.
+}
+```
 
-An example of Ticker, which uses the and the ```WindowAssigner``` `Tick` enumeration, is presented below.
+All the default Tick definition are implemented in YASPER using the [```Ticker```](https://github.com/streamreasoning/rsp4j/blob/master/api/src/main/java/it/polimi/deib/sr/rsp/api/secret/tick/Ticker.java) interface. Moreover, the ```Ticker```interface (see above) allows RSP4J's users to implement custom tick logics, i.e.,
+
+### Tuple Ticker
+
+The tuple ticker trigger the operator evaluation every time a new item arrives.
 
 ```java
-public class TickerImpl<E> implements Ticker<E> {
+@RequiredArgsConstructor
+public class TupleTicker implements Ticker {
 
-    @Setter
-    private WindowAssigner<E> wa;
+    private final StreamToRelationOp<?, ?> op;
 
     @Override
-    public Content<E> tick(long t_e, Window w) {
-        TimeFactory.getEvaluationTimeInstants().add(new TimeInstant(t_e));
-        switch (wa.tick()) {
-            case TIME_DRIVEN:
-                if (t_e > wa.time().getAppTime()) {
-                    return wa.compute(t_e, w);
-                }
-            case TUPLE_DRIVEN:
-                return wa.compute(t_e, w);
-            case BATCH_DRIVEN:
-            default:
-                return wa.compute(t_e, w);
-        }
+    public void tick(long t_e, Window w) {
+        op.compute(t_e, w);
     }
-} 
+}
 ```
+
+
 ## Scope
