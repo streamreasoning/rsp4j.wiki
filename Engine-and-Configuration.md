@@ -38,9 +38,7 @@ public class CQELSmpl implements QueryRegistrationFeature, StreamRegistrationFea
    
     @Override
     public ContinuousQueryExecution register(ContinuousQuery q) {
-        SDSManager builder = new SDSManagerImpl(q, registeredStreams, report, report_grain, tick, t0);
-        SDS build = builder.build();
-        return builder.getContinuousQueryExecution();
+       return new ContinuousQueryExecutionFactoryImpl(q, registeredStreams, report, report_grain, tick, t0).build();
     }
 
     @Override
