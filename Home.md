@@ -1,6 +1,6 @@
 Welcome to the rsp4j wiki
 
-### [[Running Example]]
+
 
 ### Creating RSP applications with RSP4J
 * [[Query Definition in RSP-QL]]
