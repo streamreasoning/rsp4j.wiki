@@ -3,7 +3,7 @@ Welcome to the rsp4j wiki
 ### [[Running Example]]
 
 ### Creating RSP applications with RSP4J
-* Query Definition in RSP-QL
+* [[Query Definition in RSP-QL]]
 * Defining the Streams
 * Select the Operators
   * S2R
