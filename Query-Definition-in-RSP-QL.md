@@ -35,14 +35,17 @@ operational semantics (like SECRET).
 
 ### My First RSP-QL Query
 
+The previously registered color stream can be queried to retrieve the number of blue boxes in the last minute. This requires the RSP to ingest the data stream and to register a continuous query. Listing 1.8 shows the corresponding RSP-QL query.
+
 ```sparql
 1 PREFIX color: <http://linkeddata.stream/ontologies/colors#>
 2 PREFIX : <http://linkeddata.stream/resource/>
-3 SELECT (COUNT(?b) as ?numBlues)
-4 FROM NAMED WINDOW <bw> ON :colorstream [RANGE PT15S STEP PT5S]
-5 WHERE {
-6    WINDOW ?bw { ?b a color:Blue .}
-7 }
+3 REGISTER RSTREAM <sout> AS 
+4 SELECT (COUNT(?y) as ?numYellows)
+5 FROM NAMED WINDOW <bw> ON :colorstream [RANGE PT15S STEP PT5S]
+6 WHERE {
+7    WINDOW ?bw { ?y a color:Yellow .}
+8 }
 
 ```
 
@@ -50,8 +53,8 @@ The query above is an example of RSP-QL query. Like a SPARQL query, an RSP-QL qu
 consists of a Dataset Clause, a Query Form, and a Where Clause. RSP-QL extends 
 the SPARQL's Dataset Clause to include Window Operators (Line 5); it introduces the `WINDOW` keywords for
 referring to stream in the Where Clause
-(Line 10), and it adds the REGISTER clause to name the
+(Line 7), and it adds the REGISTER clause to name the
 R2S operators and the output streams
-(Line 2). Notably, the output of an RSP-QL query with
+(Line 3). Notably, the output of an RSP-QL query with
 the register clause (named RSP-QL query) is not necessarily an RDF
 Stream. It depends on the Query Form.
