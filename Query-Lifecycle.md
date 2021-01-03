@@ -1,6 +1,6 @@
 
 
-[[/images/lifecycle2.png]]
+[[/images/lifecycle3.png]]
 
 
 #### Legend
