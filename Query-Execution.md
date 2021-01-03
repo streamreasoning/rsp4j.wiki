@@ -3,6 +3,13 @@
 [[/images/lifecycle.png]]
 
 
+#### Legend
+
+- S2R = [[Stream to Relation Operators]]
+- R2R = [[Relation to Relation Operators]]
+- R2S = [[Relation to Stream Operators]]
+- TVG = [[Time-Varying Graph| The-SDS#time-varying-graph]]
+
 ```java
 public interface ContinuousQueryExecution<I, E1, E2> {
 
