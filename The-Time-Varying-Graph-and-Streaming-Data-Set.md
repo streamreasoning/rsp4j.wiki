@@ -69,6 +69,9 @@ public interface SDS<E> {
 
 ### In YASPER
 
+Yasper implements the Time-Varying interface using ```org.apache.commons.rdf.api.Graph``` parameter.
+The ```materialize``` method refers to the underlying ```StreamToRelationOp``` operator.
+
 ```java
 @AllArgsConstructor
 @RequiredArgsConstructor
@@ -87,7 +90,20 @@ public class TimeVaryingGraph implements TimeVarying<Graph> {
 }
 ```
 
+To understand how the retrival of the RDF works in practice, it is important to understand the related ```Content``` class.
+For a complete outlook look at the [[Execution Semantics#content]]. 
+
+The ```ContentGraph``` implements the content function of SECRET. The class is parametric in both the ingestion and state types, allowing the RSP4J users to decouple what data arrive from the stream from the way data ara managed in-memory.
+
+YASPER's implementation of the ```content``` method is trivial and closelt follows the RSP-QL specificaiton, i.e., the graphs that are assigned to a certain window instance are retrived.
+
 ```java
+public class ContentGraph implements Content<Graph, Graph> {
+    private List<Graph> elements;
+    private long last_timestamp_changed;
+
+[...]
+
     @Override
     public Content<Graph, Graph> content(long t_e) {
         Optional<Window> max = windows.keySet().stream()
@@ -99,6 +115,7 @@ public class TimeVaryingGraph implements TimeVarying<Graph> {
 
         return new EmptyGraphContent();
     }
+}
 ```
 For the SDS, let's focus on the ```materialize``` method.
 
