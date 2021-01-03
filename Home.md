@@ -13,7 +13,7 @@ Welcome to the rsp4j wiki
   * [[R2R|Relation to Relation Operators]]
   * [[R2S|Relation to Stream Operators]]
   * [[The TVG & SDS | The Time Varying Graph and Streaming Data Set]]
-  * [[Query Execution]]
+  * [[Query Lifecycle]]
 
 ### Extending RSP4J
 * Adding your own streams
