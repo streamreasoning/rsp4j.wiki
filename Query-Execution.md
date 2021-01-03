@@ -1,5 +1,7 @@
 
 
+[[/images/lifecycle.png]]
+
 
 ```java
 public interface ContinuousQueryExecution<I, E1, E2> {
