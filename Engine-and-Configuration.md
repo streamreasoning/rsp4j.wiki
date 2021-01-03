@@ -102,3 +102,8 @@ rsp_engine.response_format=TTL
 
 
 ### YASPER: GETTING STARTED
+
+```java
+EngineConfiguration ec = EngineConfiguration.loadConfig("/csparql.properties");
+Yasper  sr = new Yasper(ec);
+```
