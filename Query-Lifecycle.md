@@ -24,7 +24,7 @@
 7. For each results in the R2R evaluation, the R2S is evaluated 
 8. The R2S writes over the output stream 
 
-
+## Continuous Query Execution
 ```java
 public interface ContinuousQueryExecution<I, E1, E2> {
 
