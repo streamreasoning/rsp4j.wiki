@@ -99,3 +99,6 @@ rsp_engine.response_format=TTL
 - entailment specify which entailment to use of reasoning (RDFS,OWL2QL...)
 - time specify what timestamp to use when processing, event-time requires to specify a timestamp extractor
 - response_format globally sets the format of the output stream
+
+
+### YASPER: GETTING STARTED
