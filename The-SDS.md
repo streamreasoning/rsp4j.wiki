@@ -1,8 +1,13 @@
 The core abstractions RSP-QL are the Time-Varying Graphs and the Streaming Data Set (SDS).
 
 Once applied to an RDF Stream, an RSP-QL time-based window operator (see [[Stream to Relation Operators]])
-produces a *Time-Varying Graph*, i.e., a function that takes a time
-instant as input and produce an RDF Graph as output.
+produces a *Time-Varying Graph*. A set of Time-Varying Graphs constitute a Streaming Data Set (SDS).
+
+
+## Time-Varying Graph
+
+A Time-Varying Graph is a function that takes a time
+instant as input and produce an RDF Graph as output. More formally,
 
 ![f1]
 
@@ -39,6 +44,7 @@ public interface TimeVarying<E> {
 }
 ```
 
+## Streaming Data Set
 [\[def:rspql:sds\]]{#def:rspql:sds label="def:rspql:sds"} An RSPQL
 dataset *SDS* consists of an (optional) default graph $G_{def}$ and
 $n  (n\geq0)$ named Time-Varying Graphs resulting from applying
