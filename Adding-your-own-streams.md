@@ -14,7 +14,7 @@ We will create a `WebSocketStream` as an extension of the `RDFStream`, because w
 
 ## Open a connection to a WebSocket server
 In order to connect to a WebSocket server, we will utilize Jetty library. To do so, add the following dependency to the pom file:
-```
+```xml
 <dependency>
    <groupId>org.eclipse.jetty.websocket</groupId>
    <artifactId>websocket-client</artifactId>
