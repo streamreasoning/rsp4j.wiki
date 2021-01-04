@@ -16,7 +16,7 @@ Welcome to the rsp4j wiki
   * [[Query Lifecycle]]
 
 ### Extending RSP4J
-* Adding your own streams
+* [[Adding your own streams]]
 * Extend the operators
   * S2R
   * R2R
