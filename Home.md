@@ -19,7 +19,7 @@ Welcome to the rsp4j wiki
 * [[Adding your own streams]]
 * Extend the operators
   * S2R
-  * R2R
+  * [[R2R|Upward extension R2R example]]
   * R2S
 * Implement your own SDS
 * Add your own engine
