@@ -1,5 +1,5 @@
 # Idea
-In this example, we will show how to extend the R2R operators to include a simple reasoning step. We will focus on materializing types assertions based on a simple concept hierarchy, as depicted below:
+In this example, we will show how to extend the R2R operators to include a simple reasoning step, i.e. an upward extension. We will focus on materializing types assertions based on a simple concept hierarchy, as depicted below:
 
 ```
           O3
@@ -78,6 +78,7 @@ To concept map, we first look for the concepts that have no parents, and recursi
             findSubclasses(top,schema);
         }
     }
+    // recursion helper function 
     private void findSubclasses(String parent,Map<String,List<String>> schema){
         if(schema.containsKey(parent) ){
             for (String child : schema.get(parent)) {
