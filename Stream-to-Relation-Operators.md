@@ -85,7 +85,7 @@ public interface Window {
 
 ## YASPER Implementations
 
-YASPER includes two implementation of the window operators and related classes, based on the CQESL and C-SPARQL language semantics and the operational semantics of their prototypes.
+YASPER includes two implementation of the window operators and related classes, based on the CQELS and C-SPARQL language semantics and the operational semantics of their prototypes.
 
 - [[C-SPARQL SLIDING WINDOW OPERATOR]]
 - [[CQELS SLIDING WINDOW OPERATOR]]
