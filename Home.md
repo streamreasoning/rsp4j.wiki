@@ -23,3 +23,6 @@ Welcome to the rsp4j wiki
   * R2S
 * Implement your own SDS
 * Add your own engine
+
+## Developing with RSP4J
+We suggest using [IntelliJ](https://www.jetbrains.com/idea/) for developing with RSP4J as RSP4J uses [Lombok](https://projectlombok.org/) which is supported by default by Intellij. Developers preferring the [Eclipse IDE](https://www.eclipse.org/ide/) still need to add Lombok to the Eclipse environment. Step by step guide on how to do this for Eclipse (or other IDEs) can be found [here](https://projectlombok.org/setup/eclipse).
