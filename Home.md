@@ -28,7 +28,7 @@ Welcome to the rsp4j wiki
 * [[Using CSPARQL with RSP4J]]
 * [[Using CQELS with RSP4J]]
 
-## Using the custom RSP4J implementation
+## Using the custom RSP4J implementation for fast prototyping
 * [[Creating BGPs using the Functional BGP API]]
 
 
