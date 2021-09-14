@@ -28,5 +28,9 @@ Welcome to the rsp4j wiki
 * [[Using CSPARQL with RSP4J]]
 * [[Using CQELS with RSP4J]]
 
+## Using the custom RSP4J implementation
+* [[Creating BGPs using the Functional BGP API]]
+
+
 ## Developing with RSP4J
 We suggest using [IntelliJ](https://www.jetbrains.com/idea/) for developing with RSP4J as RSP4J uses [Lombok](https://projectlombok.org/) which is supported by default by Intellij. Developers preferring the [Eclipse IDE](https://www.eclipse.org/ide/) still need to add Lombok to the Eclipse environment. Step by step guide on how to do this for Eclipse (or other IDEs) can be found [here](https://projectlombok.org/setup/eclipse). Note, when using eclipse, do not forget to execute the command `mvn eclipse:eclipse` to generate a eclipse project through maven.
