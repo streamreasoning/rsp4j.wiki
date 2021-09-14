@@ -1,6 +1,6 @@
 # Creating BGPs using the Functional BGP API
 
-RSP4J contains a functional API for the definition of Basic Graph Patterns (BGP)s. It allows the definition of multiple Triple Patterns (TP)s and join them together. Once a `BGP` is created using the functional API it can be used to evaluated `Streams` of Graphs.
+RSP4J contains a functional API as part of the yasper package for the definition of Basic Graph Patterns (BGP)s. It allows the definition of multiple Triple Patterns (TP)s and join them together. Once a `BGP` is created using the functional API it can be used to evaluated `Streams` of Graphs.
 
 ## Definition of a BGP using the functional API
 In the following example we will create a `BGP` using the functional API that joins two `TP`s: `?color rdf:type ?type` and `?color test:hasName ?name`. We first create the `TP`s with `Var`s for the variable and `Term`s for the fixed values. Once the `TP`s have been defined, we can create a `BGP` from a single `TP` and start joining other `TP`s as in the example below:
