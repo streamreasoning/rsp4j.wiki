@@ -1,6 +1,6 @@
 # Using CSPARQL with RSP4J
 
-RSP4J allows to wrap existing engines such as CSPARQL or [CQELS](../Using-CQELS-with-RSP4J), allowing to easily interchange them while using the same interfaces to access the engines.
+RSP4J allows to wrap existing engines such as CSPARQL or [CQELS](Using-CQELS-with-RSP4J), allowing to easily interchange them while using the same interfaces to access the engines.
 
 The code example below shows how one can register a CSPARQL Construct query using RSP4J interfaces. The same input and output streams (`DataStream`) can be used to send input and retrieve the output as with any RSP4J program.
 
